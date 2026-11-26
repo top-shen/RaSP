@@ -3,30 +3,34 @@
 Official implementation of **RaSP: Rating-aware Semantic Preference Modeling
 with Frozen LLMs for CTR Prediction**.
 
-## Overview
+## Abstract
 
-RaSP uses item semantics and the full range of user ratings to model preferences
-for CTR prediction. It treats ratings of 4 or 5 as positive interactions and
-ratings of 1 to 3 as negative interactions. A frozen language model encodes item
-texts offline, and a lightweight recommender learns from the resulting vectors.
+Large language models (LLMs) have achieved strong performance across diverse
+domains, largely due to their broad semantic knowledge. Recently, several
+studies have explored LLMs for click-through rate (CTR) prediction to augment
+traditional ID-based recommenders. However, existing methods face two primary
+challenges: 1) adapting LLMs through parameter fine-tuning or text generation
+incurs heavy computational and memory costs; 2) binarizing user interactions
+discards the fine-grained intensity of ratings and overlooks subjective rating
+scales across users. To address these issues, we introduce Rating-aware
+Semantic Preference modeling (RaSP), a lightweight framework that decouples
+semantic extraction from recommendation modeling. Specifically, RaSP
+precomputes item semantics offline using a frozen LLM. An external
+recommendation model then aggregates user history weighted by relative rating
+deviations from personal baselines to derive explicit preference
+representations. These rating-aware signals are integrated with collaborative
+and content features to estimate click probabilities, while an auxiliary
+rating regression task preserves preference magnitude. Experiments on three
+real-world datasets demonstrate that RaSP achieves superior overall
+performance over representative baselines while maintaining low computational
+overhead.
 
 <p align="center">
   <img src="assets/rasp-framework.png" alt="Overall framework of RaSP" width="900">
 </p>
 <p align="center"><em>Overall framework of RaSP.</em></p>
 
-1. **Offline semantic encoding.** Qwen3-Embedding-4B encodes each item text
-   once. The item vectors are normalized and centered for preference modeling.
-2. **Rating-aware preference modeling.** RaSP weights historical item vectors
-   by the deviation from the user's mean rating. The resulting preference vector
-   and its match score with the candidate item capture the direction and strength
-   of the user's preferences.
-3. **CTR prediction.** An MLP combines ID, category, text, and profile features
-   with the match score. Semantic ID initialization, contrastive semantic–ID
-   alignment, and auxiliary rating regression support training. The CTR model
-   reuses the cached item embeddings at inference.
-
-## Why Model Rating Deviations?
+## Motivation
 
 A rating of 3 carries different information for a user who usually gives 5s
 and a user who usually gives 1s. Weighting semantic item vectors by each user's
