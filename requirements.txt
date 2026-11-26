@@ -1,0 +1,17 @@
+# NVIDIA RTX A6000, Python 3.12, Ubuntu 20.04, PyTorch 2.13.0, CUDA 12.6.
+# The explicit +cu126 build prevents pip from satisfying this requirement with
+# a CPU-only PyTorch wheel.
+--extra-index-url https://download.pytorch.org/whl/cu126
+
+torch==2.13.0+cu126
+
+# Offline item encoding with Qwen3-Embedding-4B.
+transformers==5.18.0
+tokenizers==0.23.2
+huggingface_hub==1.33.0
+safetensors==0.8.0
+
+# Data loading and evaluation.
+numpy==2.3.5
+pandas==2.3.3
+scikit-learn==1.9.0
